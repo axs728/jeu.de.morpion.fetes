@@ -1,0 +1,280 @@
+/* Stiluri pentru fundal și layout general */
+body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    height: 100%;
+}
+
+html {
+    height: 100%;
+}
+
+/* Stiluri container principal */
+.container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    width: 90%;
+}
+
+h1 {
+    text-align: center;
+    color: #667eea;
+    margin: 0 0 30px 0;
+    font-size: 36px;
+}
+
+/* Stiluri scor bord */
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.player-score {
+    flex: 1;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.player-score.active {
+    border-color: #667eea;
+    background: #667eea;
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+}
+
+.player-score.active h2,
+.player-score.active .wins {
+    color: white;
+}
+
+.player-score h2 {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    color: #333;
+}
+
+.player-score .symbol {
+    font-size: 48px;
+    margin: 10px 0;
+}
+
+#player1-card .symbol {
+    color: #e74c3c;
+}
+
+#player2-card .symbol {
+    color: #2563eb;
+}
+
+.player-score .wins {
+    font-size: 20px;
+    color: #666;
+    font-weight: bold;
+}
+
+.turn-indicator {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #667eea;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Stiluri secțiune Quiz */
+.quiz-section {
+    background: #fff3cd;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 2px solid #ffc107;
+}
+
+.quiz-section.hidden {
+    display: none;
+}
+
+.question {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: 600;
+}
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-btn {
+    background: white;
+    border: 2px solid #667eea;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: #667eea;
+    color: white;
+    transform: translateX(5px);
+}
+
+.answer-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.8; /* Adăugat pentru a indica dezactivarea */
+}
+
+/* Stiluri feedback */
+.feedback {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.feedback.hidden {
+    display: none;
+}
+
+.feedback.correct {
+    background: #d4edda;
+    color: #155724;
+}
+
+.feedback.incorrect {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.continue-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    margin-top: 15px;
+    /* Centrare buton */
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.continue-btn:hover {
+    background: #5568d3;
+    transform: scale(1.05);
+}
+
+/* Stiluri tabla Morpion */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: #f8f9fa;
+    border: 3px solid #667eea;
+    border-radius: 15px;
+    font-size: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.cell.player1 {
+    color: #e74c3c;
+}
+
+.cell.player2 {
+    color: #2563eb;
+}
+
+.cell:hover:not(.taken):not(.disabled) { /* Modificat pentru a exclude .disabled */
+    background: #e8eaff;
+    transform: scale(1.05);
+}
+
+.cell.taken {
+    cursor: not-allowed;
+}
+
+.cell.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Stiluri final joc */
+.game-over {
+    text-align: center;
+    padding: 20px;
+    background: #d4edda;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #28a745;
+}
+
+.game-over.hidden {
+    display: none;
+}
+
+.game-over h2 {
+    color: #155724;
+    margin: 0 0 15px 0;
+    font-size: 28px;
+}
+
+.reset-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+}
+
+.reset-btn:hover {
+    background: #5568d3;
+    transform: scale(1.05);
+}
